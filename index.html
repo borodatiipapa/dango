@@ -1,0 +1,1674 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Logistics CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════
+   DESIGN SYSTEM — Monochrome / Linear style
+   ════════════════════════════════════════ */
+:root{
+  --bg:#fafafa;
+  --panel:#ffffff;
+  --panel2:#f4f4f5;
+  --panel3:#e4e4e7;
+  --line:#e4e4e7;
+  --line2:#d4d4d8;
+  --text:#09090b;
+  --text2:#3f3f46;
+  --muted:#71717a;
+  --muted2:#a1a1aa;
+  --placeholder:#d4d4d8;
+  --accent:#09090b;
+  --accent-bg:#f4f4f5;
+  --danger:#dc2626;
+  --danger-bg:#fef2f2;
+  --warning:#b45309;
+  --warning-bg:#fffbeb;
+  --success:#15803d;
+  --success-bg:#f0fdf4;
+  --info:#0369a1;
+  --info-bg:#f0f9ff;
+  --r:10px;--r2:8px;--r3:6px;
+  --sh:0 1px 2px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.1);
+  --sh2:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);
+  --sh3:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);
+  --sh4:0 25px 50px -12px rgba(0,0,0,.25);
+}
+body.dark{
+  --bg:#09090b;
+  --panel:#18181b;
+  --panel2:#27272a;
+  --panel3:#3f3f46;
+  --line:#27272a;
+  --line2:#3f3f46;
+  --text:#fafafa;
+  --text2:#d4d4d8;
+  --muted:#a1a1aa;
+  --muted2:#71717a;
+  --placeholder:#52525b;
+  --accent:#fafafa;
+  --accent-bg:#27272a;
+  --sh:0 1px 2px rgba(0,0,0,.3),0 1px 3px rgba(0,0,0,.4);
+  --sh2:0 4px 6px -1px rgba(0,0,0,.4),0 2px 4px -2px rgba(0,0,0,.4);
+  --sh3:0 10px 15px -3px rgba(0,0,0,.4),0 4px 6px -4px rgba(0,0,0,.4);
+  --sh4:0 25px 50px -12px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;outline:none}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+/* ─── LAYOUT ─── */
+.app-shell{display:flex;height:100vh;overflow:hidden}
+.sidebar{
+  width:248px;flex-shrink:0;background:var(--panel);
+  border-right:1px solid var(--line);display:flex;flex-direction:column;
+  overflow-y:auto;z-index:10;transition:transform .2s ease
+}
+.main-area{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.topbar{
+  height:56px;flex-shrink:0;background:var(--panel);
+  border-bottom:1px solid var(--line);display:flex;align-items:center;
+  padding:0 20px;gap:12px
+}
+.content{flex:1;overflow-y:auto;padding:28px 28px 40px}
+
+/* ─── BRAND ─── */
+.brand{padding:16px 14px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.brand-mark{
+  width:32px;height:32px;border-radius:8px;background:var(--text);
+  display:grid;place-items:center;flex-shrink:0
+}
+.brand-mark svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.brand-text{flex:1;min-width:0}
+.brand-name{font-size:13px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:11px;color:var(--muted);margin-top:1px}
+
+/* ─── NAV ─── */
+.nav-wrap{flex:1;overflow-y:auto;padding:8px 8px 0}
+.nav-group{margin-bottom:4px}
+.nav-label{font-size:10.5px;font-weight:600;color:var(--muted2);text-transform:uppercase;letter-spacing:.07em;padding:8px 8px 4px}
+.nav-item{
+  display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:var(--r2);
+  color:var(--muted);font-size:13px;font-weight:500;border:none;background:none;
+  width:100%;text-align:left;transition:all .12s;position:relative
+}
+.nav-item:hover{background:var(--panel2);color:var(--text)}
+.nav-item.active{background:var(--text);color:#fff}
+.nav-item.active .nav-icon{opacity:1}
+.nav-icon{width:16px;height:16px;flex-shrink:0;opacity:.5;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav-item.active .nav-icon{opacity:1}
+.nav-badge{
+  margin-left:auto;background:var(--danger);color:#fff;
+  border-radius:999px;font-size:10px;font-weight:700;
+  padding:1px 5px;min-width:16px;text-align:center;line-height:14px
+}
+.nav-item.active .nav-badge{background:#fff;color:var(--text)}
+
+/* ─── SIDEBAR BOTTOM ─── */
+.sidebar-bottom{padding:8px;border-top:1px solid var(--line);flex-shrink:0}
+.user-card{
+  display:flex;align-items:center;gap:10px;padding:8px;border-radius:var(--r2);
+  cursor:pointer;transition:.12s
+}
+.user-card:hover{background:var(--panel2)}
+.u-avatar{
+  width:30px;height:30px;border-radius:8px;background:var(--text);
+  display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--panel);flex-shrink:0
+}
+.u-info{flex:1;min-width:0}
+.u-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u-role{font-size:11px;color:var(--muted)}
+
+/* ─── TOPBAR ─── */
+.tb-left{display:flex;align-items:center;gap:10px;flex:1}
+.breadcrumb{font-size:13px;font-weight:600;color:var(--text)}
+.tb-right{display:flex;align-items:center;gap:6px}
+.search-wrap{
+  display:flex;align-items:center;gap:6px;background:var(--panel2);
+  border:1px solid var(--line);border-radius:var(--r2);padding:0 10px;height:32px;width:240px;
+  transition:all .15s
+}
+.search-wrap:focus-within{border-color:var(--text);background:var(--panel);box-shadow:0 0 0 2px rgba(9,9,11,.08)}
+.search-wrap svg{width:14px;height:14px;stroke:var(--muted);fill:none;stroke-width:2;flex-shrink:0}
+.search-wrap input{background:none;border:none;color:var(--text);flex:1;font-size:12px}
+.search-wrap input::placeholder{color:var(--muted2)}
+.ib{
+  width:32px;height:32px;border-radius:var(--r2);border:1px solid var(--line);
+  background:var(--panel);display:grid;place-items:center;color:var(--muted);
+  transition:all .12s;flex-shrink:0
+}
+.ib:hover{border-color:var(--text);color:var(--text);background:var(--panel2)}
+.ib svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+
+/* ─── BUTTONS ─── */
+.btn{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 14px;
+  border-radius:var(--r2);border:1px solid var(--line);background:var(--panel);
+  color:var(--text2);font-size:13px;font-weight:500;transition:all .12s;
+  white-space:nowrap;cursor:pointer;line-height:1
+}
+.btn:hover{border-color:var(--line2);background:var(--panel2);color:var(--text)}
+.btn.primary{
+  background:var(--text);border-color:var(--text);color:#fff
+}
+.btn.primary:hover{opacity:.85}
+.btn.ghost{background:none;border-color:transparent;color:var(--muted);padding:6px 10px}
+.btn.ghost:hover{background:var(--panel2);color:var(--text);border-color:transparent}
+.btn.danger{background:var(--danger-bg);border-color:transparent;color:var(--danger)}
+.btn.danger:hover{background:var(--danger);color:#fff}
+.btn.sm{padding:4px 10px;font-size:12px;border-radius:6px}
+.btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;flex-shrink:0;stroke-linecap:round}
+
+/* ─── SECTION HEADER ─── */
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+.sec-title{font-size:18px;font-weight:700;letter-spacing:-.3px}
+.sec-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.sec-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* ─── CARDS ─── */
+.card{background:var(--panel);border-radius:var(--r);border:1px solid var(--line);overflow:hidden}
+.ch{padding:14px 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
+.ct{font-size:13px;font-weight:600;color:var(--text)}
+.cb{padding:0 18px 16px}
+
+/* ─── KPI ─── */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.kpi{background:var(--panel);border-radius:var(--r);border:1px solid var(--line);padding:18px 18px 14px}
+.kpi-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.kpi-val{font-size:24px;font-weight:800;letter-spacing:-.5px;line-height:1;color:var(--text)}
+.kpi-sub{font-size:12px;color:var(--muted);margin-top:6px}
+.kpi-trend{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;margin-top:6px;padding:2px 6px;border-radius:4px}
+.kpi-trend.up{background:var(--success-bg);color:var(--success)}
+.kpi-trend.down{background:var(--danger-bg);color:var(--danger)}
+.kpi-trend.flat{background:var(--panel2);color:var(--muted)}
+
+/* ─── TABLE ─── */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{
+  padding:9px 14px;text-align:left;font-size:11px;font-weight:600;
+  color:var(--muted);text-transform:uppercase;letter-spacing:.05em;
+  border-bottom:1px solid var(--line);white-space:nowrap;background:var(--panel2)
+}
+tbody td{
+  padding:11px 14px;border-bottom:1px solid var(--line);
+  vertical-align:middle;color:var(--text2)
+}
+tbody tr:last-child td{border-bottom:none}
+tbody tr{transition:background .08s;cursor:pointer}
+tbody tr:hover td{background:var(--panel2)}
+.td-strong{color:var(--text);font-weight:600}
+.td-mono{font-family:'SF Mono',Menlo,monospace;font-size:12px;color:var(--muted)}
+
+/* ─── STATUS PILLS ─── */
+.tag{
+  display:inline-flex;align-items:center;padding:2px 8px;
+  border-radius:4px;font-size:11px;font-weight:600;
+  white-space:nowrap;border:1px solid transparent
+}
+.tag-gray{background:var(--panel2);color:var(--muted);border-color:var(--line)}
+.tag-black{background:var(--text);color:var(--panel);border-color:var(--text)}
+.tag-success{background:var(--success-bg);color:var(--success);border-color:#bbf7d0}
+.tag-warning{background:var(--warning-bg);color:var(--warning);border-color:#fde68a}
+.tag-danger{background:var(--danger-bg);color:var(--danger);border-color:#fecaca}
+.tag-info{background:var(--info-bg);color:var(--info);border-color:#bae6fd}
+.tag-outline{background:transparent;color:var(--text);border-color:var(--line2)}
+
+/* ─── FILTERS ─── */
+.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.fsel{
+  height:32px;padding:0 10px;border-radius:var(--r2);
+  border:1px solid var(--line);background:var(--panel);
+  color:var(--text);font-size:12px;font-weight:500;min-width:120px;
+  transition:border .12s
+}
+.fsel:focus{border-color:var(--text)}
+.finput{
+  height:32px;padding:0 10px;border-radius:var(--r2);
+  border:1px solid var(--line);background:var(--panel);
+  color:var(--text);font-size:12px;font-weight:500;flex:1;max-width:240px;
+  transition:border .12s
+}
+.finput:focus{border-color:var(--text)}
+.finput::placeholder{color:var(--muted2)}
+
+/* ─── DRAWER ─── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40;display:none;backdrop-filter:blur(1px)}
+.overlay.show{display:block}
+.drawer{
+  position:fixed;top:0;right:-580px;width:540px;height:100vh;
+  background:var(--panel);border-left:1px solid var(--line);
+  box-shadow:var(--sh4);z-index:50;display:flex;flex-direction:column;
+  transition:right .22s cubic-bezier(.4,0,.2,1)
+}
+.drawer.show{right:0}
+.dh{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;flex-shrink:0}
+.dt{font-size:16px;font-weight:700;letter-spacing:-.2px}
+.ds{font-size:12px;color:var(--muted);margin-top:3px}
+.db{flex:1;overflow-y:auto;padding:20px}
+.df{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-shrink:0;background:var(--panel)}
+.x-btn{width:28px;height:28px;border-radius:6px;border:1px solid var(--line);background:var(--panel2);display:grid;place-items:center;flex-shrink:0}
+.x-btn svg{width:14px;height:14px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round}
+
+/* ─── FORM ─── */
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f1{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.field input,.field select,.field textarea{
+  padding:8px 11px;border-radius:var(--r2);border:1px solid var(--line);
+  background:var(--panel2);color:var(--text);font-size:13px;
+  transition:all .12s;-webkit-appearance:none
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--text);background:var(--panel);
+  box-shadow:0 0 0 2px rgba(9,9,11,.08)
+}
+.field input[readonly]{color:var(--muted);background:var(--panel2)}
+.field textarea{min-height:80px;resize:vertical}
+.fdiv{grid-column:1/-1;font-size:11px;font-weight:700;color:var(--muted2);text-transform:uppercase;letter-spacing:.05em;padding:4px 0;border-top:1px solid var(--line);margin-top:4px}
+
+/* ─── DETAIL VIEW ─── */
+.dv{display:flex;flex-direction:column;gap:0}
+.dv-row{display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.dv-row:last-child{border-bottom:none}
+.dv-label{font-size:12px;font-weight:500;color:var(--muted);min-width:130px;flex-shrink:0;padding-top:1px}
+.dv-val{font-size:13px;color:var(--text);word-break:break-word}
+.dv-section{font-size:11px;font-weight:700;color:var(--muted2);text-transform:uppercase;letter-spacing:.05em;margin:16px 0 8px}
+
+/* ─── PAGES ─── */
+.page{display:none}.page.active{display:block}
+
+/* ─── DASHBOARD ─── */
+.dash-grid{display:grid;grid-template-columns:1fr 340px;gap:16px}
+.focus-item{
+  display:flex;align-items:flex-start;gap:10px;padding:10px;
+  border-radius:var(--r2);border:1px solid var(--line);cursor:pointer;
+  transition:border .12s;margin-bottom:6px
+}
+.focus-item:hover{border-color:var(--line2)}
+.fdot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:5px}
+
+/* ─── STATS ROW ─── */
+.stats-row{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.sml{background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:12px 16px;flex:1;min-width:130px}
+.sml-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.sml-val{font-size:20px;font-weight:800;margin-top:4px;letter-spacing:-.4px}
+
+/* ─── KANBAN ─── */
+.kanban{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
+.kancol{background:var(--panel2);border-radius:var(--r);border:1px solid var(--line);min-width:200px;max-width:200px;flex-shrink:0}
+.kancol-head{padding:10px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.kancol-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text2)}
+.kancount{background:var(--panel);border:1px solid var(--line);border-radius:999px;font-size:11px;font-weight:600;padding:1px 6px;color:var(--muted)}
+.kancards{padding:8px;display:flex;flex-direction:column;gap:6px;min-height:120px}
+.kancard{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);
+  padding:10px;cursor:pointer;transition:all .12s
+}
+.kancard:hover{border-color:var(--line2);box-shadow:var(--sh2);transform:translateY(-1px)}
+.kancard-co{font-size:12px;font-weight:600;color:var(--text);margin-bottom:3px}
+.kancard-meta{font-size:11px;color:var(--muted);line-height:1.4}
+.kancard-rate{font-size:12px;font-weight:700;color:var(--text);margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+
+/* ─── CALENDAR ─── */
+.calhdr{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:3px}
+.calhdr div{text-align:center;font-size:11px;font-weight:600;color:var(--muted);padding:6px;text-transform:uppercase}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.calcell{
+  min-height:76px;border-radius:var(--r2);border:1px solid var(--line);
+  background:var(--panel);padding:6px;transition:.12s
+}
+.calcell:hover{border-color:var(--line2)}
+.calcell.today{border-color:var(--text);background:var(--panel)}
+.calcell.othermon .caldaynum{color:var(--placeholder)}
+.caldaynum{font-size:11px;font-weight:600;color:var(--text);margin-bottom:3px}
+.calcell.today .caldaynum{
+  display:inline-flex;width:20px;height:20px;border-radius:50%;
+  background:var(--text);color:var(--panel);place-items:center;justify-content:center;margin-bottom:3px
+}
+.caldot{font-size:10px;padding:1px 5px;border-radius:3px;margin-top:2px;font-weight:600;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.caldot.deb{background:var(--danger-bg);color:var(--danger)}
+.caldot.cred{background:var(--warning-bg);color:var(--warning)}
+
+/* ─── TABS ─── */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:16px}
+.tab{padding:8px 14px;border:none;background:none;color:var(--muted);font-size:13px;font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px;transition:.12s;cursor:pointer}
+.tab.active{color:var(--text);border-bottom-color:var(--text);font-weight:600}
+.tab-panel{display:none}.tab-panel.active{display:block}
+
+/* ─── EMPTY STATE ─── */
+.empty{padding:60px 24px;text-align:center}
+.empty-icon{width:40px;height:40px;border-radius:10px;background:var(--panel2);display:grid;place-items:center;margin:0 auto 14px}
+.empty-icon svg{width:20px;height:20px;stroke:var(--muted2);fill:none;stroke-width:1.5}
+.empty-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px}
+.empty-sub{font-size:13px;color:var(--muted)}
+
+/* ─── ONBOARDING ─── */
+.onboard{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  padding:20px 24px;margin-bottom:20px;position:relative;overflow:hidden
+}
+.onboard::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--text),var(--muted2))
+}
+.onboard-title{font-size:15px;font-weight:700;margin-bottom:4px}
+.onboard-sub{font-size:13px;color:var(--muted);margin-bottom:14px}
+.onboard-steps{display:flex;gap:8px;flex-wrap:wrap}
+.ostep{
+  display:flex;align-items:center;gap:6px;padding:6px 10px;
+  border-radius:var(--r2);border:1px solid var(--line);font-size:12px;font-weight:500;
+  cursor:pointer;transition:.12s;background:var(--panel2)
+}
+.ostep:hover{border-color:var(--line2);background:var(--panel)}
+.ostep.done{background:var(--text);color:var(--panel);border-color:var(--text)}
+.ostep-num{
+  width:18px;height:18px;border-radius:50%;background:var(--line2);
+  display:grid;place-items:center;font-size:10px;font-weight:800;flex-shrink:0
+}
+.ostep.done .ostep-num{background:rgba(255,255,255,.2);color:#fff}
+.ob-close{position:absolute;top:14px;right:14px;width:24px;height:24px;border:none;background:none;cursor:pointer;border-radius:4px;display:grid;place-items:center;color:var(--muted)}
+.ob-close:hover{background:var(--panel2)}
+
+/* ─── NOTIFICATION BANNER ─── */
+.banner{
+  display:flex;align-items:center;gap:10px;padding:10px 14px;
+  border-radius:var(--r2);border:1px solid;margin-bottom:14px;font-size:13px
+}
+.banner.warn{background:var(--warning-bg);border-color:#fde68a;color:var(--warning)}
+.banner.info{background:var(--info-bg);border-color:#bae6fd;color:var(--info)}
+.banner svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;flex-shrink:0}
+
+/* ─── LOGIN ─── */
+.lp{min-height:100vh;display:grid;place-items:center;background:var(--bg);padding:20px}
+.lcard{
+  background:var(--panel);border-radius:12px;border:1px solid var(--line);
+  box-shadow:var(--sh4);padding:40px 36px;width:380px;max-width:100%
+}
+.llogo{width:40px;height:40px;border-radius:10px;background:var(--text);display:grid;place-items:center;margin-bottom:20px}
+.llogo svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.l-h{font-size:22px;font-weight:800;letter-spacing:-.4px;margin-bottom:4px}
+.l-sub{font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.5}
+.l-fields{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.l-hint{font-size:11px;color:var(--muted2);text-align:center;margin-top:14px;line-height:1.5}
+.l-demo{
+  margin-top:16px;padding:12px;background:var(--panel2);border-radius:var(--r2);
+  border:1px solid var(--line);font-size:12px;color:var(--muted)
+}
+.l-demo strong{color:var(--text)}
+
+/* ─── TOAST ─── */
+.toast-area{position:fixed;bottom:20px;right:20px;z-index:200;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.toast{
+  display:flex;align-items:center;gap:8px;background:var(--text);color:var(--panel);
+  padding:10px 14px;border-radius:var(--r2);font-size:13px;font-weight:500;
+  opacity:0;transform:translateY(6px) scale(.98);transition:all .2s;
+  pointer-events:none;max-width:300px;box-shadow:var(--sh3)
+}
+.toast.show{opacity:1;transform:none}
+.toast.ok svg{stroke:#4ade80}
+.toast.err svg{stroke:#f87171}
+.toast svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;flex-shrink:0}
+
+/* ─── PROGRESS BAR (lead conversion) ─── */
+.progress{height:4px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress-bar{height:100%;background:var(--text);border-radius:999px;transition:width .4s}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1280px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.dash-grid{grid-template-columns:1fr}}
+@media(max-width:900px){
+  .sidebar{position:fixed;left:0;top:0;height:100%;z-index:20;transform:translateX(-100%)}
+  .sidebar.open{transform:none}
+  .search-wrap{width:160px}
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .fg{grid-template-columns:1fr}
+  .f1{grid-column:1}
+  .drawer{width:100vw}
+}
+@media(max-width:600px){.kpi-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ══ LOGIN ══ -->
+<div id="loginPage" class="lp">
+  <div class="lcard">
+    <div class="llogo">
+      <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1.5"/><path d="M16 8h4l3 4v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+    </div>
+    <div class="l-h">Logistics CRM</div>
+    <div class="l-sub">Управляйте заявками, клиентами и финансами в одном месте</div>
+    <div class="l-fields">
+      <div class="field"><label>Email</label><input id="li-email" value="ivan@company.ru" type="email" placeholder="you@company.ru"/></div>
+      <div class="field"><label>Пароль</label><input id="li-pass" value="12345678" type="password" placeholder="••••••••"/></div>
+      <div class="field">
+        <label>Роль</label>
+        <select id="li-role">
+          <option value="owner">Собственник / РОП — полный доступ</option>
+          <option value="logist">Логист — заявки и клиенты</option>
+          <option value="accountant">Бухгалтер — финансы и оплаты</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn primary" style="width:100%;justify-content:center;height:40px;font-size:14px;font-weight:600" id="loginBtn">Войти в систему</button>
+    <div class="l-demo">
+      <strong>Демо-доступ:</strong> введите любой email и пароль от 6 символов. Данные сохраняются локально в вашем браузере.
+    </div>
+    <div class="l-hint">Нажимая «Войти», вы соглашаетесь с условиями использования</div>
+  </div>
+</div>
+
+<!-- ══ APP ══ -->
+<div id="appShell" class="app-shell hidden">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1.5"/><path d="M16 8h4l3 4v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-name">Logistics CRM</div>
+        <div class="brand-sub" id="sbRole">Загрузка...</div>
+      </div>
+    </div>
+
+    <nav class="nav-wrap">
+      <div class="nav-group">
+        <div class="nav-label">Главное</div>
+        <button class="nav-item active" data-p="dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          Дашборд
+        </button>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label">Продажи</div>
+        <button class="nav-item" data-p="leads">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Лиды
+          <span class="nav-badge" id="bdgLeads" style="display:none">0</span>
+        </button>
+        <button class="nav-item" data-p="clients">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Клиенты
+        </button>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label">Операции</div>
+        <button class="nav-item" data-p="orders">
+          <svg class="nav-icon" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1.5"/><path d="M16 8h4l3 4v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          Заявки
+        </button>
+        <button class="nav-item" data-p="tasks">
+          <svg class="nav-icon" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Задачи
+          <span class="nav-badge" id="bdgTasks" style="display:none">0</span>
+        </button>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label">Финансы</div>
+        <button class="nav-item" data-p="finance">
+          <svg class="nav-icon" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Реестр оплат
+        </button>
+        <button class="nav-item" data-p="calendar">
+          <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Календарь оплат
+        </button>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label">Система</div>
+        <button class="nav-item" data-p="auditlog">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Журнал действий
+        </button>
+      </div>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button class="btn" style="width:100%;justify-content:center;font-size:12px;margin-bottom:6px" id="seedBtn">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Загрузить тестовые данные
+      </button>
+      <div class="user-card" id="userCard">
+        <div class="u-avatar" id="uAvatar">И</div>
+        <div class="u-info">
+          <div class="u-name" id="uName">Пользователь</div>
+          <div class="u-role" id="uRole">Роль</div>
+        </div>
+        <button class="ib" id="logoutBtn" title="Выйти" style="flex-shrink:0">
+          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main-area">
+    <header class="topbar">
+      <button class="ib" id="menuBtn" style="display:none">
+        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="tb-left">
+        <span class="breadcrumb" id="pageTitle">Дашборд</span>
+      </div>
+      <div class="tb-right">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="gSearch" placeholder="Быстрый поиск..."/>
+        </div>
+        <button class="ib" id="themeBtn" title="Тема">
+          <svg id="themeIco" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="ib" id="expBtn" title="Экспорт данных">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+
+      <!-- ╔═ DASHBOARD ═╗ -->
+      <section class="page active" id="dashboardPage">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title">Дашборд</div>
+            <div class="sec-sub">Операционная сводка · обновляется в реальном времени</div>
+          </div>
+          <div class="sec-actions">
+            <button class="btn primary" data-of="order">
+              <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Новая заявка
+            </button>
+          </div>
+        </div>
+        <div id="onboardBlock"></div>
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="dash-grid">
+          <div class="card">
+            <div class="ch"><span class="ct">Последние заявки</span><button class="btn sm ghost" data-p="orders">Все заявки →</button></div>
+            <div class="tbl-wrap">
+              <table><thead><tr><th>№</th><th>Клиент</th><th>Маршрут</th><th>Выручка</th><th>Маржа</th><th>Статус</th></tr></thead>
+              <tbody id="dashOrders"></tbody></table>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="card">
+              <div class="ch"><span class="ct">Требует внимания</span></div>
+              <div id="focusList" style="padding:10px 12px 12px"></div>
+            </div>
+            <div class="card">
+              <div class="ch"><span class="ct">Задачи</span><button class="btn sm ghost" data-p="tasks">Все →</button></div>
+              <div style="padding:12px 16px 14px" id="taskSummary"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ╔═ LEADS ═╗ -->
+      <section class="page" id="leadsPage">
+        <div class="sec-head">
+          <div><div class="sec-title">Лиды</div><div class="sec-sub">Входящие запросы и этапы воронки</div></div>
+          <div class="sec-actions">
+            <button class="btn primary" data-of="lead">
+              <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Добавить лид
+            </button>
+          </div>
+        </div>
+        <div id="leadConvBanner"></div>
+        <div class="tabs">
+          <button class="tab active" data-tab="lt">Таблица</button>
+          <button class="tab" data-tab="lk">Канбан</button>
+        </div>
+        <div class="filters">
+          <select class="fsel" id="lfStatus"><option value="">Все статусы</option><option>Новый</option><option>На расчете</option><option>Отправлено КП</option><option>Переговоры</option><option>Закрыт</option><option>Проигран</option></select>
+          <select class="fsel" id="lfSource"><option value="">Все источники</option><option>Сайт</option><option>Звонок</option><option>Рекомендация</option><option>ATI.su</option><option>Другое</option></select>
+          <input class="finput" id="lfSearch" placeholder="Поиск по компании или контакту..."/>
+        </div>
+        <div class="tab-panel active" id="lt">
+          <div class="card">
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>ID</th><th>Компания</th><th>Контакт</th><th>Маршрут</th><th>Ставка</th><th>Источник</th><th>Статус</th><th>Ответственный</th><th style="width:40px"></th></tr></thead>
+                <tbody id="leadsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" id="lk">
+          <div class="kanban" id="leadKanban"></div>
+        </div>
+      </section>
+
+      <!-- ╔═ CLIENTS ═╗ -->
+      <section class="page" id="clientsPage">
+        <div class="sec-head">
+          <div><div class="sec-title">Клиенты</div><div class="sec-sub">База клиентов, выручка и дебиторка</div></div>
+          <div class="sec-actions">
+            <button class="btn primary" data-of="client">
+              <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Новый клиент
+            </button>
+          </div>
+        </div>
+        <div class="filters">
+          <select class="fsel" id="cfStatus"><option value="">Все статусы</option><option>Активный</option><option>В работе</option><option>На паузе</option><option>Архивный</option></select>
+          <input class="finput" id="cfSearch" placeholder="Компания, ИНН, город..."/>
+        </div>
+        <div class="card">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Компания</th><th>ИНН</th><th>Город</th><th>Менеджер</th><th>Выручка</th><th>Дебиторка</th><th>Заявок</th><th>Статус</th><th style="width:40px"></th></tr></thead>
+              <tbody id="clientsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ╔═ ORDERS ═╗ -->
+      <section class="page" id="ordersPage">
+        <div class="sec-head">
+          <div><div class="sec-title">Заявки</div><div class="sec-sub">Перевозки, экспедирование, финансовый результат</div></div>
+          <div class="sec-actions">
+            <button class="btn primary" data-of="order">
+              <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Новая заявка
+            </button>
+          </div>
+        </div>
+        <div class="stats-row" id="orderStats"></div>
+        <div class="filters">
+          <select class="fsel" id="ofStatus"><option value="">Все статусы</option><option>Черновик</option><option>В работе</option><option>В пути</option><option>Завершена</option><option>Отменена</option></select>
+          <select class="fsel" id="ofPay"><option value="">Статус оплаты</option><option>Ожидает оплату</option><option>Частично оплачена</option><option>Оплачена</option></select>
+          <select class="fsel" id="ofType"><option value="">Тип</option><option>Экспедирование</option><option>Свой транспорт</option></select>
+          <input class="finput" id="ofSearch" placeholder="Маршрут, клиент..."/>
+        </div>
+        <div class="card">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>№</th><th>Клиент</th><th>Тип</th><th>Маршрут</th><th>Выручка</th><th>Себест.</th><th>Маржа</th><th>%</th><th>Статус</th><th>Оплата</th><th>Логист</th><th style="width:40px"></th></tr></thead>
+              <tbody id="ordersTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ╔═ TASKS ═╗ -->
+      <section class="page" id="tasksPage">
+        <div class="sec-head">
+          <div><div class="sec-title">Задачи</div><div class="sec-sub">Контроль выполнения и приоритеты</div></div>
+          <div class="sec-actions">
+            <button class="btn primary" data-of="task">
+              <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Новая задача
+            </button>
+          </div>
+        </div>
+        <div class="filters">
+          <select class="fsel" id="tfStatus"><option value="">Все статусы</option><option>Открыта</option><option>В работе</option><option>Готово</option><option>Отменена</option></select>
+          <select class="fsel" id="tfPrio"><option value="">Все приоритеты</option><option>Высокий</option><option>Средний</option><option>Низкий</option></select>
+        </div>
+        <div class="card">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Задача</th><th>Исполнитель</th><th>Срок</th><th>Приоритет</th><th>Статус</th><th>Связь</th><th style="width:40px"></th></tr></thead>
+              <tbody id="tasksTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ╔═ FINANCE ═╗ -->
+      <section class="page" id="financePage">
+        <div class="sec-head">
+          <div><div class="sec-title">Реестр оплат</div><div class="sec-sub">Дебиторка, кредиторка и расходы</div></div>
+          <div class="sec-actions">
+            <button class="btn primary" data-of="payment">
+              <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Новая запись
+            </button>
+          </div>
+        </div>
+        <div class="stats-row" id="finStats"></div>
+        <div class="filters">
+          <select class="fsel" id="pfKind"><option value="">Все типы</option><option>Дебиторка</option><option>Кредиторка</option><option>Расход</option></select>
+          <input class="finput" id="pfSearch" placeholder="Контрагент, комментарий..."/>
+        </div>
+        <div class="card">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Тип</th><th>Контрагент</th><th>Сумма</th><th>Срок оплаты</th><th>Заявка</th><th>Комментарий</th><th style="width:40px"></th></tr></thead>
+              <tbody id="payTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ╔═ CALENDAR ═╗ -->
+      <section class="page" id="calendarPage">
+        <div class="sec-head">
+          <div><div class="sec-title">Календарь оплат</div><div class="sec-sub">Визуальный платёжный план</div></div>
+          <div class="sec-actions">
+            <button class="ib" id="calPrev"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <span id="calLabel" style="font-size:13px;font-weight:700;padding:0 8px;white-space:nowrap"></span>
+            <button class="ib" id="calNext"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+            <button class="btn primary" data-of="payment">
+              <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Добавить платёж
+            </button>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="cb" style="padding-top:14px">
+            <div class="calhdr" id="calHdr"></div>
+            <div class="calgrid" id="calGrid"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ch"><span class="ct">Предстоящие платежи</span></div>
+          <div class="tbl-wrap">
+            <table><thead><tr><th>Дата</th><th>Тип</th><th>Контрагент</th><th>Сумма</th><th>Документ / комментарий</th></tr></thead>
+            <tbody id="calUpcoming"></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ╔═ AUDIT ═╗ -->
+      <section class="page" id="auditlogPage">
+        <div class="sec-head">
+          <div><div class="sec-title">Журнал действий</div><div class="sec-sub">Полная история операций в системе</div></div>
+          <div class="sec-actions">
+            <button class="btn danger" id="clearAuditBtn">Очистить журнал</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Время</th><th>Пользователь</th><th>Действие</th><th>Раздел</th><th>Детали</th></tr></thead>
+              <tbody id="auditTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- OVERLAY & DRAWER -->
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="drawer">
+  <div class="dh">
+    <div><div class="dt" id="drawerTitle">Запись</div><div class="ds" id="drawerSub"></div></div>
+    <button class="x-btn" id="drawerClose"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  </div>
+  <div class="db" id="drawerBody"></div>
+  <div class="df" id="drawerFoot"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-area" id="toastArea"></div>
+
+<script>
+'use strict';
+// ══ STORE ══
+const K={leads:'v4_leads',clients:'v4_clients',orders:'v4_orders',tasks:'v4_tasks',payments:'v4_payments',audit:'v4_audit'};
+const S={
+  get(k){try{return JSON.parse(localStorage.getItem(K[k]))||[]}catch{return[]}},
+  set(k,v){localStorage.setItem(K[k],JSON.stringify(v))},
+  add(k,o){const a=S.get(k);a.unshift(o);S.set(k,a);return o},
+  up(k,id,p){const a=S.get(k);const i=a.findIndex(x=>x.id===id);if(i>-1){a[i]={...a[i],...p};S.set(k,a);return a[i]}},
+  del(k,id){S.set(k,S.get(k).filter(x=>x.id!==id))},
+  find(k,id){return S.get(k).find(x=>x.id===id)}
+};
+
+// ══ STATE ══
+let APP={page:'dashboard',theme:'light',user:{name:'',role:'owner',abbr:'',roleName:''},calY:new Date().getFullYear(),calM:new Date().getMonth(),drawerMode:null,drawerId:null};
+
+// ══ UTILS ══
+const $=s=>document.querySelector(s);
+const $$=s=>document.querySelectorAll(s);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const fmtM=n=>n!=null?Number(n).toLocaleString('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0}):'—';
+const fmt=n=>n!=null?Number(n).toLocaleString('ru-RU'):'—';
+const fmtD=d=>d?new Date(d).toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric'}):'—';
+const todayISO=()=>new Date().toISOString().split('T')[0];
+const nowISO=()=>new Date().toISOString();
+
+// Status → CSS class
+const TAGS={
+  'Новый':'tag-info','На расчете':'tag-outline','Отправлено КП':'tag-outline',
+  'Переговоры':'tag-warning','Закрыт':'tag-success','Проигран':'tag-danger',
+  'Черновик':'tag-gray','В работе':'tag-info','В пути':'tag-warning',
+  'Завершена':'tag-success','Отменена':'tag-danger',
+  'Ожидает оплату':'tag-warning','Частично оплачена':'tag-outline','Оплачена':'tag-success',
+  'Открыта':'tag-info','Готово':'tag-success',
+  'Активный':'tag-success','В работе':'tag-info','На паузе':'tag-warning','Архивный':'tag-gray',
+  'Высокий':'tag-danger','Средний':'tag-warning','Низкий':'tag-gray',
+  'Дебиторка':'tag-danger','Кредиторка':'tag-warning','Расход':'tag-gray',
+  'Отменена':'tag-danger','Вход':'tag-black','Создан':'tag-success','Изменён':'tag-info','Удалён':'tag-danger'
+};
+function tag(t){return`<span class="tag ${TAGS[t]||'tag-gray'}">${t}</span>`}
+
+// ══ TOAST ══
+function toast(msg,ok=true){
+  const a=$('#toastArea');
+  const el=document.createElement('div');
+  el.className=`toast ${ok?'ok':'err'}`;
+  el.innerHTML=ok?`<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>${msg}`:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>${msg}`;
+  a.appendChild(el);
+  requestAnimationFrame(()=>el.classList.add('show'));
+  setTimeout(()=>{el.classList.remove('show');setTimeout(()=>el.remove(),300)},2600);
+}
+
+// ══ AUDIT ══
+function log(action,entity,details=''){S.add('audit',{id:uid(),ts:nowISO(),user:APP.user.name,action,entity,details});}
+
+// ══ NAVIGATION ══
+const TITLES={dashboard:'Дашборд',leads:'Лиды',clients:'Клиенты',orders:'Заявки',tasks:'Задачи',finance:'Реестр оплат',calendar:'Календарь оплат',auditlog:'Журнал действий'};
+
+function nav(page){
+  APP.page=page;
+  $$('.page').forEach(p=>p.classList.remove('active'));
+  $(`#${page}Page`)?.classList.add('active');
+  $$('.nav-item[data-p]').forEach(b=>b.classList.toggle('active',b.dataset.p===page));
+  $('#pageTitle').textContent=TITLES[page]||page;
+  render(page);
+}
+
+function render(page){
+  const map={dashboard:renderDash,leads:renderLeads,clients:renderClients,orders:renderOrders,tasks:renderTasks,finance:renderFinance,calendar:renderCalendar,auditlog:renderAudit};
+  map[page]?.();
+  badges();
+}
+
+function badges(){
+  const newLeads=S.get('leads').filter(l=>l.status==='Новый').length;
+  const el=$('#bdgLeads');
+  if(newLeads){el.textContent=newLeads;el.style.display='';}else el.style.display='none';
+  const overdueTasks=S.get('tasks').filter(t=>t.status!=='Готово'&&t.status!=='Отменена'&&t.dueDate&&t.dueDate<todayISO()).length;
+  const et=$('#bdgTasks');
+  if(overdueTasks){et.textContent=overdueTasks;et.style.display='';}else et.style.display='none';
+}
+
+// ══ DASHBOARD ══
+function renderDash(){
+  const orders=S.get('orders');
+  const pays=S.get('payments');
+  const tasks=S.get('tasks');
+  const leads=S.get('leads');
+
+  const rev=orders.reduce((s,o)=>s+(+o.revenue||0),0);
+  const cost=orders.reduce((s,o)=>s+(+o.cost||0),0);
+  const margin=rev-cost;
+  const deb=pays.filter(p=>p.kind==='Дебиторка').reduce((s,p)=>s+(+p.amount||0),0);
+  const marginPct=rev?Math.round(margin/rev*100):0;
+
+  // onboarding
+  const hasOrders=orders.length>0;
+  const hasLeads=leads.length>0;
+  const hasClients=S.get('clients').length>0;
+  const hasPays=pays.length>0;
+  const allDone=hasOrders&&hasLeads&&hasClients&&hasPays;
+  const onboardHidden=localStorage.getItem('v4_ob_hidden');
+  if(!onboardHidden&&!allDone){
+    const steps=[
+      {label:'Добавить клиента',done:hasClients,action:"nav('clients')"},
+      {label:'Создать лид',done:hasLeads,action:"nav('leads')"},
+      {label:'Оформить заявку',done:hasOrders,action:"nav('orders')"},
+      {label:'Записать платёж',done:hasPays,action:"nav('finance')"},
+    ];
+    const done=steps.filter(s=>s.done).length;
+    $('#onboardBlock').innerHTML=`
+      <div class="onboard">
+        <button class="ob-close" onclick="localStorage.setItem('v4_ob_hidden','1');$('#onboardBlock').innerHTML=''">
+          <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--muted);fill:none;stroke-width:2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <div class="onboard-title">Добро пожаловать! Настройте CRM за 4 шага</div>
+        <div class="onboard-sub">Выполнено ${done} из 4 — осталось совсем немного</div>
+        <div class="progress" style="margin-bottom:14px"><div class="progress-bar" style="width:${done/4*100}%"></div></div>
+        <div class="onboard-steps">
+          ${steps.map((st,i)=>`
+            <button class="ostep${st.done?' done':''}" onclick="${st.action}">
+              <div class="ostep-num">${st.done?'✓':(i+1)}</div>
+              ${st.label}
+            </button>`).join('')}
+          <button class="ostep" onclick="seedData()">
+            <div class="ostep-num" style="background:var(--text);color:var(--panel)">✦</div>
+            Или загрузить демо-данные
+          </button>
+        </div>
+      </div>`;
+  } else {$('#onboardBlock').innerHTML='';}
+
+  // KPI
+  $('#kpiGrid').innerHTML=[
+    {l:'Выручка',v:fmtM(rev),s:`${orders.length} заявок`,trend:'+12%',up:true},
+    {l:'Себестоимость',v:fmtM(cost),s:'Сумма затрат по заявкам',trend:'',up:null},
+    {l:'Маржа',v:fmtM(margin),s:`${marginPct}% от выручки`,trend:marginPct>20?'Отлично':marginPct>10?'Нормально':'Низко',up:marginPct>15},
+    {l:'Дебиторка',v:fmtM(deb),s:'К получению от клиентов',trend:deb>0?'Есть задолженность':'Чисто',up:deb===0},
+  ].map(k=>`
+    <div class="kpi">
+      <div class="kpi-label">${k.l}</div>
+      <div class="kpi-val">${k.v}</div>
+      ${k.s?`<div class="kpi-sub">${k.s}</div>`:''}
+      ${k.trend?`<div class="kpi-trend ${k.up===true?'up':k.up===false?'down':'flat'}">${k.trend}</div>`:''}
+    </div>`).join('');
+
+  // recent orders
+  $('#dashOrders').innerHTML=orders.slice(0,8).map(o=>`
+    <tr onclick="openDrawer('order-view','${o.id}')">
+      <td class="td-mono">#${o.id.slice(-4)}</td>
+      <td class="td-strong">${o.client||'—'}</td>
+      <td>${o.route||'—'}</td>
+      <td class="td-strong">${fmtM(o.revenue)}</td>
+      <td style="color:${(+o.margin||0)>=0?'var(--success)':'var(--danger)'};font-weight:600">${fmtM(o.margin)}</td>
+      <td>${tag(o.status)}</td>
+    </tr>`).join('')||`<tr><td colspan="6" style="text-align:center;padding:32px;color:var(--muted)">Заявок нет. <a href="#" onclick="openDrawer('order-form');return false" style="color:var(--text);font-weight:600">Создать первую →</a></td></tr>`;
+
+  // focus
+  const overdue=tasks.filter(t=>t.status!=='Готово'&&t.dueDate&&t.dueDate<todayISO());
+  const soonPay=pays.filter(p=>p.dueDate&&p.dueDate>=todayISO()).sort((a,b)=>a.dueDate.localeCompare(b.dueDate)).slice(0,3);
+  let fhtml='';
+  overdue.slice(0,3).forEach(t=>{fhtml+=`<div class="focus-item" onclick="openDrawer('task-view','${t.id}')"><div class="fdot" style="background:var(--danger)"></div><div><div style="font-size:12px;font-weight:600">${t.title}</div><div style="font-size:11px;color:var(--muted)">Просрочена · ${fmtD(t.dueDate)}</div></div></div>`});
+  soonPay.forEach(p=>{fhtml+=`<div class="focus-item" onclick="openDrawer('payment-view','${p.id}')"><div class="fdot" style="background:var(--warning)"></div><div><div style="font-size:12px;font-weight:600">${p.company}</div><div style="font-size:11px;color:var(--muted)">${p.kind} · ${fmtM(p.amount)} · ${fmtD(p.dueDate)}</div></div></div>`});
+  $('#focusList').innerHTML=fhtml||`<div style="text-align:center;padding:20px 0;color:var(--muted);font-size:12px">🎉 Нет срочных задач и просроченных платежей</div>`;
+
+  // task summary
+  const to=tasks.filter(t=>t.status==='Открыта').length;
+  const tw=tasks.filter(t=>t.status==='В работе').length;
+  const td=tasks.filter(t=>t.status==='Готово').length;
+  $('#taskSummary').innerHTML=[['Открыта',to,'var(--info)'],['В работе',tw,'var(--warning)'],['Готово',td,'var(--success)']].map(([l,v,c])=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid var(--line)">
+      <div style="width:8px;height:8px;border-radius:50%;background:${c};flex-shrink:0"></div>
+      <div style="flex:1;font-size:12px;color:var(--text2)">${l}</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text)">${v}</div>
+    </div>`).join('');
+}
+
+// ══ LEADS ══
+function renderLeads(){
+  const sf=$('#lfStatus').value, src=$('#lfSource').value, q=$('#lfSearch').value.toLowerCase();
+  let leads=S.get('leads');
+  if(sf)leads=leads.filter(l=>l.status===sf);
+  if(src)leads=leads.filter(l=>l.source===src);
+  if(q)leads=leads.filter(l=>(l.company||'').toLowerCase().includes(q)||(l.contact||'').toLowerCase().includes(q));
+
+  // conversion banner
+  const all=S.get('leads');
+  const won=all.filter(l=>l.status==='Закрыт').length;
+  const lost=all.filter(l=>l.status==='Проигран').length;
+  const total=all.length;
+  const convR=total?(Math.round(won/total*100)):0;
+  $('#leadConvBanner').innerHTML=total>=3?`
+    <div class="banner info" style="margin-bottom:14px">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Конверсия воронки: <strong style="margin-left:4px">${convR}%</strong> — ${won} закрытых из ${total} лидов. ${lost>0?`Проиграно: ${lost}.`:''}
+    </div>`:'';
+
+  const today=todayISO();
+  $('#leadsTbody').innerHTML=leads.length?leads.map(l=>`
+    <tr onclick="openDrawer('lead-view','${l.id}')">
+      <td class="td-mono">#${l.id.slice(-4)}</td>
+      <td class="td-strong">${l.company||'—'}</td>
+      <td style="color:var(--text2)">${l.contact||'—'}</td>
+      <td>${l.route||'—'}</td>
+      <td>${l.rate?fmtM(l.rate):'—'}</td>
+      <td><span style="font-size:11px;color:var(--muted)">${l.source||'—'}</span></td>
+      <td>${tag(l.status)}</td>
+      <td style="font-size:12px;color:var(--muted)">${l.responsible||'—'}</td>
+      <td><button class="btn sm ghost" onclick="event.stopPropagation();openDrawer('lead-edit','${l.id}')">Ред.</button></td>
+    </tr>`).join(''):
+    `<tr><td colspan="9" style="padding:0"><div class="empty"><div class="empty-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="empty-title">Лидов нет</div><div class="empty-sub">Добавьте первый входящий запрос</div></div></td></tr>`;
+
+  const statuses=['Новый','На расчете','Отправлено КП','Переговоры','Закрыт','Проигран'];
+  $('#leadKanban').innerHTML=statuses.map(st=>{
+    const cards=leads.filter(l=>l.status===st);
+    return`<div class="kancol">
+      <div class="kancol-head"><span class="kancol-title">${st}</span><span class="kancount">${cards.length}</span></div>
+      <div class="kancards">${cards.map(l=>`
+        <div class="kancard" onclick="openDrawer('lead-view','${l.id}')">
+          <div class="kancard-co">${l.company||'—'}</div>
+          <div class="kancard-meta">${l.contact||''}${l.phone?' · '+l.phone:''}</div>
+          ${l.route?`<div class="kancard-meta">${l.route}</div>`:''}
+          ${l.rate?`<div class="kancard-rate">${fmtM(l.rate)}</div>`:''}
+        </div>`).join('')}
+      </div>
+    </div>`}).join('');
+}
+
+// ══ CLIENTS ══
+function renderClients(){
+  const sf=$('#cfStatus').value,q=$('#cfSearch').value.toLowerCase();
+  let cls=S.get('clients');
+  if(sf)cls=cls.filter(c=>c.status===sf);
+  if(q)cls=cls.filter(c=>(c.company||'').toLowerCase().includes(q)||(c.inn||'').includes(q)||(c.city||'').toLowerCase().includes(q));
+
+  const orders=S.get('orders'),pays=S.get('payments');
+  $('#clientsTbody').innerHTML=cls.length?cls.map(c=>{
+    const cOrders=orders.filter(o=>o.clientId===c.id);
+    const rev=cOrders.reduce((s,o)=>s+(+o.revenue||0),0);
+    const debt=pays.filter(p=>p.kind==='Дебиторка'&&p.clientId===c.id).reduce((s,p)=>s+(+p.amount||0),0);
+    return`<tr onclick="openDrawer('client-view','${c.id}')">
+      <td class="td-mono">#${c.id.slice(-4)}</td>
+      <td class="td-strong">${c.company||'—'}</td>
+      <td style="color:var(--muted);font-size:12px">${c.inn||'—'}</td>
+      <td>${c.city||'—'}</td>
+      <td style="color:var(--muted);font-size:12px">${c.manager||'—'}</td>
+      <td style="font-weight:700;color:var(--success)">${rev?fmtM(rev):'—'}</td>
+      <td>${debt>0?`<span style="font-weight:700;color:var(--danger)">${fmtM(debt)}</span>`:'—'}</td>
+      <td style="color:var(--muted);font-size:12px;text-align:center">${cOrders.length||0}</td>
+      <td>${tag(c.status)}</td>
+      <td><button class="btn sm ghost" onclick="event.stopPropagation();openDrawer('client-edit','${c.id}')">Ред.</button></td>
+    </tr>`}).join(''):
+    `<tr><td colspan="10" style="padding:0"><div class="empty"><div class="empty-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><div class="empty-title">Клиентов нет</div><div class="empty-sub">Добавьте первого клиента</div></div></td></tr>`;
+}
+
+// ══ ORDERS ══
+function renderOrders(){
+  const sf=$('#ofStatus').value,pf=$('#ofPay').value,tf=$('#ofType').value,q=$('#ofSearch').value.toLowerCase();
+  let orders=S.get('orders');
+  if(sf)orders=orders.filter(o=>o.status===sf);
+  if(pf)orders=orders.filter(o=>o.payStatus===pf);
+  if(tf)orders=orders.filter(o=>o.type===tf);
+  if(q)orders=orders.filter(o=>(o.route||'').toLowerCase().includes(q)||(o.client||'').toLowerCase().includes(q));
+
+  const all=S.get('orders');
+  const totalRev=all.reduce((s,o)=>s+(+o.revenue||0),0);
+  const totalCost=all.reduce((s,o)=>s+(+o.cost||0),0);
+  const totalMargin=totalRev-totalCost;
+  const active=all.filter(o=>o.status==='В работе'||o.status==='В пути').length;
+
+  $('#orderStats').innerHTML=[
+    ['Всего заявок',all.length,'var(--text)'],
+    ['В работе / в пути',active,'var(--info)'],
+    ['Общая выручка',fmtM(totalRev),'var(--success)'],
+    ['Общая маржа',fmtM(totalMargin),totalMargin>=0?'var(--success)':'var(--danger)']
+  ].map(([l,v,c])=>`<div class="sml"><div class="sml-label">${l}</div><div class="sml-val" style="color:${c}">${v}</div></div>`).join('');
+
+  $('#ordersTbody').innerHTML=orders.length?orders.map(o=>{
+    const mp=o.revenue?(Math.round((+o.margin||0)/(+o.revenue||1)*100)):0;
+    return`<tr onclick="openDrawer('order-view','${o.id}')">
+      <td class="td-mono">#${o.id.slice(-4)}</td>
+      <td class="td-strong">${o.client||'—'}</td>
+      <td style="font-size:11px;color:var(--muted)">${o.type||'—'}</td>
+      <td>${o.route||'—'}</td>
+      <td style="font-weight:700">${fmtM(o.revenue)}</td>
+      <td style="color:var(--muted)">${fmtM(o.cost)}</td>
+      <td style="font-weight:700;color:${(+o.margin||0)>=0?'var(--success)':'var(--danger)'}">${fmtM(o.margin)}</td>
+      <td style="font-size:11px;color:var(--muted)">${mp}%</td>
+      <td>${tag(o.status)}</td>
+      <td>${tag(o.payStatus||'Ожидает оплату')}</td>
+      <td style="font-size:12px;color:var(--muted)">${o.logist||'—'}</td>
+      <td><button class="btn sm ghost" onclick="event.stopPropagation();openDrawer('order-edit','${o.id}')">Ред.</button></td>
+    </tr>`}).join(''):
+    `<tr><td colspan="12" style="padding:0"><div class="empty"><div class="empty-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/></svg></div><div class="empty-title">Заявок нет</div><div class="empty-sub">Создайте первую заявку на перевозку</div></div></td></tr>`;
+}
+
+// ══ TASKS ══
+function renderTasks(){
+  const sf=$('#tfStatus').value,pf=$('#tfPrio').value;
+  let tasks=S.get('tasks');
+  if(sf)tasks=tasks.filter(t=>t.status===sf);
+  if(pf)tasks=tasks.filter(t=>t.priority===pf);
+
+  const today=todayISO();
+  $('#tasksTbody').innerHTML=tasks.length?tasks.map(t=>{
+    const ov=t.dueDate&&t.dueDate<today&&t.status!=='Готово'&&t.status!=='Отменена';
+    return`<tr onclick="openDrawer('task-view','${t.id}')" style="${ov?'background:var(--danger-bg)':''}">
+      <td class="td-mono">#${t.id.slice(-4)}</td>
+      <td class="td-strong">${t.title||'—'}</td>
+      <td style="color:var(--muted);font-size:12px">${t.assignee||'—'}</td>
+      <td style="${ov?'color:var(--danger);font-weight:700':'color:var(--muted);font-size:12px'}">${fmtD(t.dueDate)}</td>
+      <td>${tag(t.priority)}</td>
+      <td>${tag(t.status)}</td>
+      <td style="font-size:11px;color:var(--muted)">${t.relatedType?t.relatedType+'&#nbsp;#'+t.relatedId?.slice(-4):''}</td>
+      <td><button class="btn sm ghost" onclick="event.stopPropagation();openDrawer('task-edit','${t.id}')">Ред.</button></td>
+    </tr>`}).join(''):
+    `<tr><td colspan="8" style="padding:0"><div class="empty"><div class="empty-icon"><svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/></svg></div><div class="empty-title">Задач нет</div><div class="empty-sub">Добавьте задачу и назначьте исполнителя</div></div></td></tr>`;
+}
+
+// ══ FINANCE ══
+function renderFinance(){
+  const kf=$('#pfKind').value,q=$('#pfSearch').value.toLowerCase();
+  let pays=S.get('payments');
+  if(kf)pays=pays.filter(p=>p.kind===kf);
+  if(q)pays=pays.filter(p=>(p.company||'').toLowerCase().includes(q)||(p.note||'').toLowerCase().includes(q));
+
+  const all=S.get('payments');
+  const deb=all.filter(p=>p.kind==='Дебиторка').reduce((s,p)=>s+(+p.amount||0),0);
+  const cred=all.filter(p=>p.kind==='Кредиторка').reduce((s,p)=>s+(+p.amount||0),0);
+  const exp=all.filter(p=>p.kind==='Расход').reduce((s,p)=>s+(+p.amount||0),0);
+  const delta=deb-cred-exp;
+
+  $('#finStats').innerHTML=[
+    ['Дебиторка',fmtM(deb),'var(--danger)'],
+    ['Кредиторка',fmtM(cred),'var(--warning)'],
+    ['Расходы',fmtM(exp),'var(--muted)'],
+    ['Дельта (деб−кред−расх)',fmtM(delta),delta>=0?'var(--success)':'var(--danger)']
+  ].map(([l,v,c])=>`<div class="sml"><div class="sml-label">${l}</div><div class="sml-val" style="color:${c}">${v}</div></div>`).join('');
+
+  $('#payTbody').innerHTML=pays.length?pays.map(p=>`
+    <tr onclick="openDrawer('payment-view','${p.id}')">
+      <td class="td-mono">#${p.id.slice(-4)}</td>
+      <td>${tag(p.kind)}</td>
+      <td class="td-strong">${p.company||'—'}</td>
+      <td style="font-weight:700">${fmtM(p.amount)}</td>
+      <td style="font-size:12px;color:var(--muted)">${fmtD(p.dueDate)}</td>
+      <td style="font-size:12px;color:var(--muted)">${p.orderId?'#'+p.orderId.slice(-4):'—'}</td>
+      <td style="font-size:12px;color:var(--muted);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.note||'—'}</td>
+      <td><button class="btn sm ghost" onclick="event.stopPropagation();openDrawer('payment-edit','${p.id}')">Ред.</button></td>
+    </tr>`).join(''):
+    `<tr><td colspan="8" style="padding:0"><div class="empty"><div class="empty-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="empty-title">Оплат нет</div><div class="empty-sub">Добавьте первую запись</div></div></td></tr>`;
+}
+
+// ══ CALENDAR ══
+function renderCalendar(){
+  const MONTHS=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+  const DAYS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+  const {calY:y,calM:m}=APP;
+  $('#calLabel').textContent=`${MONTHS[m]} ${y}`;
+  $('#calHdr').innerHTML=DAYS.map(d=>`<div>${d}</div>`).join('');
+
+  const pays=S.get('payments');
+  const first=new Date(y,m,1);
+  const startDow=(first.getDay()+6)%7;
+  const daysInMonth=new Date(y,m+1,0).getDate();
+  const today=new Date();
+  const total=Math.ceil((startDow+daysInMonth)/7)*7;
+
+  let cells='';
+  for(let i=0;i<total;i++){
+    const dayNum=i-startDow+1;
+    const isThis=dayNum>=1&&dayNum<=daysInMonth;
+    const date=isThis?new Date(y,m,dayNum):null;
+    const iso=date?date.toISOString().split('T')[0]:'';
+    const isToday=date&&date.toDateString()===today.toDateString();
+    const dp=isThis?pays.filter(p=>p.dueDate===iso):[];
+    cells+=`<div class="calcell${!isThis?' othermon':''}${isToday?' today':''}">
+      <div class="caldaynum">${isThis?dayNum:''}</div>
+      ${dp.map(p=>`<div class="caldot ${p.kind==='Дебиторка'?'deb':'cred'}" onclick="event.stopPropagation();openDrawer('payment-view','${p.id}')" title="${p.company}: ${fmtM(p.amount)}">${(p.company||'').slice(0,10)}</div>`).join('')}
+    </div>`;
+  }
+  $('#calGrid').innerHTML=cells;
+
+  const today2=todayISO();
+  const upcoming=pays.filter(p=>p.dueDate&&p.dueDate>=today2).sort((a,b)=>a.dueDate.localeCompare(b.dueDate)).slice(0,10);
+  $('#calUpcoming').innerHTML=upcoming.length?upcoming.map(p=>`
+    <tr onclick="openDrawer('payment-view','${p.id}')">
+      <td><strong>${fmtD(p.dueDate)}</strong></td>
+      <td>${tag(p.kind)}</td>
+      <td class="td-strong">${p.company||'—'}</td>
+      <td style="font-weight:700">${fmtM(p.amount)}</td>
+      <td style="font-size:12px;color:var(--muted)">${p.note||'—'}</td>
+    </tr>`).join(''):
+    `<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--muted);font-size:13px">Нет предстоящих платежей</td></tr>`;
+}
+
+// ══ AUDIT ══
+function renderAudit(){
+  const logs=S.get('audit');
+  $('#auditTbody').innerHTML=logs.length?logs.map(l=>`
+    <tr>
+      <td style="font-size:11px;color:var(--muted);white-space:nowrap">${new Date(l.ts).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td>
+      <td style="font-size:12px">${l.user||'—'}</td>
+      <td>${tag(l.action)}</td>
+      <td style="font-size:12px;color:var(--text2)">${l.entity||'—'}</td>
+      <td style="font-size:12px;color:var(--muted);max-width:200px;overflow:hidden;text-overflow:ellipsis">${l.details||'—'}</td>
+    </tr>`).join(''):
+    `<tr><td colspan="5" style="text-align:center;padding:48px;color:var(--muted)">Журнал пуст</td></tr>`;
+}
+
+// ══ DRAWER ══
+const DTITLES={
+  'lead-form':'Новый лид','lead-edit':'Редактировать лид','lead-view':'Карточка лида',
+  'client-form':'Новый клиент','client-edit':'Редактировать клиент','client-view':'Карточка клиента',
+  'order-form':'Новая заявка','order-edit':'Редактировать заявку','order-view':'Карточка заявки',
+  'task-form':'Новая задача','task-edit':'Редактировать задачу','task-view':'Задача',
+  'payment-form':'Новый платёж','payment-edit':'Редактировать платёж','payment-view':'Платёж'
+};
+
+function openDrawer(mode,eid=null){
+  APP.drawerMode=mode;APP.drawerId=eid;
+  const parts=mode.split('-');
+  const entity=parts[0];
+  const rec=eid?S.find(entity+'s',eid):null;
+  $('#drawerTitle').textContent=DTITLES[mode]||'Запись';
+  $('#drawerSub').textContent=rec?(entity==='order'?`${rec.route||''}`:rec.company||rec.title||''):'';
+  renderDrawer(mode,rec);
+  $('#overlay').classList.add('show');
+  $('#drawer').classList.add('show');
+}
+
+function closeDrawer(){
+  $('#overlay').classList.remove('show');
+  $('#drawer').classList.remove('show');
+}
+
+function renderDrawer(mode,rec){
+  const action=mode.split('-')[1];
+  const entity=mode.split('-')[0];
+  if(action==='view') renderView(entity,rec);
+  else renderForm(entity,rec);
+}
+
+function renderView(entity,r){
+  if(!r){$('#drawerBody').innerHTML='<div class="empty"><div class="empty-title">Запись не найдена</div></div>';$('#drawerFoot').innerHTML='';return;}
+  const row=(l,v)=>`<div class="dv-row"><div class="dv-label">${l}</div><div class="dv-val">${v??'—'}</div></div>`;
+  let h='<div class="dv">';
+
+  if(entity==='lead'){
+    h+=row('Компания',`<strong>${r.company}</strong>`);
+    h+=row('Контакт',r.contact);h+=row('Телефон',r.phone?`<a href="tel:${r.phone}">${r.phone}</a>`:null);
+    h+=row('Источник',r.source);h+=row('Статус',tag(r.status));
+    h+=row('Маршрут',r.route);h+=row('Груз',r.cargo);
+    h+=row('Ставка',r.rate?fmtM(r.rate):null);
+    h+=row('Ответственный',r.responsible);
+    if(r.notes)h+=row('Комментарий',`<span style="color:var(--muted)">${r.notes}</span>`);
+    h+=row('Добавлен',fmtD(r.createdAt));
+  } else if(entity==='client'){
+    h+=row('Компания',`<strong>${r.company}</strong>`);
+    h+=row('ИНН',r.inn);h+=row('Город',r.city);
+    h+=row('Менеджер',r.manager);h+=row('Контакты',r.contacts);
+    h+=row('Статус',tag(r.status));
+    if(r.notes)h+=row('Комментарий',`<span style="color:var(--muted)">${r.notes}</span>`);
+    h+=row('Добавлен',fmtD(r.createdAt));
+    const cOrders=S.get('orders').filter(o=>o.clientId===r.id);
+    if(cOrders.length){
+      h+=`</div><div class="dv-section">Заявки клиента (${cOrders.length})</div><div class="dv">`;
+      cOrders.forEach(o=>{h+=`<div class="dv-row" style="cursor:pointer" onclick="openDrawer('order-view','${o.id}')"><div class="dv-label">#${o.id.slice(-4)} ${tag(o.status)}</div><div class="dv-val">${o.route||'—'} · ${fmtM(o.revenue)}</div></div>`;});
+    }
+  } else if(entity==='order'){
+    h+=row('Клиент',`<strong>${r.client}</strong>`);
+    h+=row('Тип',r.type);h+=row('Маршрут',`<strong>${r.route}</strong>`);
+    h+=row('Логист',r.logist);
+    h+=`</div><div class="dv-section">Финансы</div><div class="dv">`;
+    h+=row('Выручка',`<strong style="font-size:16px">${fmtM(r.revenue)}</strong>`);
+    h+=row('Себестоимость',fmtM(r.cost));
+    h+=row('Маржа',`<strong style="color:${(+r.margin||0)>=0?'var(--success)':'var(--danger)'};font-size:16px">${fmtM(r.margin)}</strong>`);
+    h+=row('Маржинальность',r.revenue?Math.round((+r.margin||0)/(+r.revenue)*100)+'%':'—');
+    h+=`</div><div class="dv-section">Статусы</div><div class="dv">`;
+    h+=row('Статус заявки',tag(r.status));
+    h+=row('Статус оплаты',tag(r.payStatus||'Ожидает оплату'));
+    if(r.notes)h+=row('Комментарий',`<span style="color:var(--muted)">${r.notes}</span>`);
+    h+=row('Создана',fmtD(r.createdAt));
+  } else if(entity==='task'){
+    h+=row('Задача',`<strong>${r.title}</strong>`);
+    h+=row('Исполнитель',r.assignee);
+    h+=row('Срок',`<span style="${r.dueDate&&r.dueDate<todayISO()?'color:var(--danger);font-weight:700':''}">${fmtD(r.dueDate)}</span>`);
+    h+=row('Приоритет',tag(r.priority));h+=row('Статус',tag(r.status));
+    if(r.relatedType)h+=row('Связано с',`${r.relatedType} #${r.relatedId?.slice(-4)||''}`);
+    if(r.notes)h+=row('Комментарий',`<span style="color:var(--muted)">${r.notes}</span>`);
+  } else if(entity==='payment'){
+    h+=row('Тип',tag(r.kind));
+    h+=row('Контрагент',`<strong>${r.company}</strong>`);
+    h+=row('Сумма',`<strong style="font-size:18px">${fmtM(r.amount)}</strong>`);
+    h+=row('Срок оплаты',fmtD(r.dueDate));
+    if(r.orderId)h+=row('Привязана к заявке','#'+r.orderId.slice(-4));
+    if(r.note)h+=row('Документ / комментарий',`<span style="color:var(--muted)">${r.note}</span>`);
+    h+=row('Создан',fmtD(r.createdAt));
+  }
+  h+='</div>';
+  $('#drawerBody').innerHTML=h;
+  $('#drawerFoot').innerHTML=`
+    <button class="btn danger" onclick="delEntity('${entity}','${r.id}')">Удалить</button>
+    <button class="btn" onclick="openDrawer('${entity}-edit','${r.id}')">Редактировать</button>
+    <button class="btn primary" onclick="closeDrawer()">Закрыть</button>`;
+}
+
+function renderForm(entity,rec){
+  const r=rec||{};
+  const clients=S.get('clients');
+  const orders=S.get('orders');
+  let h=`<form id="dForm" onsubmit="submitForm(event)">`;
+
+  if(entity==='lead'){h+=`<div class="fg">
+    <div class="field f1"><label>Компания *</label><input name="company" value="${esc(r.company)}" required placeholder="ООО Название"/></div>
+    <div class="field"><label>Контакт</label><input name="contact" value="${esc(r.contact)}" placeholder="Иванов И.И."/></div>
+    <div class="field"><label>Телефон</label><input name="phone" value="${esc(r.phone)}" placeholder="+7 900 000-00-00"/></div>
+    <div class="field"><label>Источник</label><select name="source">${['Сайт','Звонок','Рекомендация','ATI.su','Другое'].map(s=>`<option${r.source===s?' selected':''}>${s}</option>`).join('')}</select></div>
+    <div class="field"><label>Статус</label><select name="status">${['Новый','На расчете','Отправлено КП','Переговоры','Закрыт','Проигран'].map(s=>`<option${r.status===s?' selected':''}>${s}</option>`).join('')}</select></div>
+    <div class="field f1"><label>Маршрут</label><input name="route" value="${esc(r.route)}" placeholder="Москва → Казань"/></div>
+    <div class="field"><label>Груз</label><input name="cargo" value="${esc(r.cargo)}" placeholder="Тип груза"/></div>
+    <div class="field"><label>Ориентировочная ставка, ₽</label><input name="rate" type="number" value="${r.rate||''}" placeholder="0"/></div>
+    <div class="field"><label>Ответственный</label><input name="responsible" value="${esc(r.responsible)||APP.user.name}"/></div>
+    <div class="field f1"><label>Комментарий</label><textarea name="notes" placeholder="Детали запроса...">${esc(r.notes)}</textarea></div>
+  </div>`;}
+
+  else if(entity==='client'){h+=`<div class="fg">
+    <div class="field f1"><label>Компания *</label><input name="company" value="${esc(r.company)}" required placeholder="ООО Название"/></div>
+    <div class="field"><label>ИНН</label><input name="inn" value="${esc(r.inn)}" placeholder="7700000000"/></div>
+    <div class="field"><label>Город</label><input name="city" value="${esc(r.city)}" placeholder="Москва"/></div>
+    <div class="field"><label>Менеджер</label><input name="manager" value="${esc(r.manager)||APP.user.name}"/></div>
+    <div class="field"><label>Статус</label><select name="status">${['Активный','В работе','На паузе','Архивный'].map(s=>`<option${r.status===s?' selected':''}>${s}</option>`).join('')}</select></div>
+    <div class="field f1"><label>Контакты (тел, email)</label><input name="contacts" value="${esc(r.contacts)}" placeholder="+7 900 000-00-00, email@company.ru"/></div>
+    <div class="field f1"><label>Комментарий</label><textarea name="notes" placeholder="Особенности клиента...">${esc(r.notes)}</textarea></div>
+  </div>`;}
+
+  else if(entity==='order'){h+=`<div class="fg">
+    <div class="fdiv f1">Основная информация</div>
+    <div class="field f1"><label>Клиент *</label>
+      <select name="clientId" required onchange="syncClientName(this)">
+        <option value="">— Выберите клиента —</option>
+        ${clients.map(c=>`<option value="${c.id}"${r.clientId===c.id?' selected':''}>${c.company}${c.city?' ('+c.city+')':''}</option>`).join('')}
+      </select>
+      <input type="hidden" name="client" value="${esc(r.client)}"/>
+    </div>
+    <div class="field"><label>Тип заявки</label><select name="type"><option${r.type==='Экспедирование'?' selected':''}>Экспедирование</option><option${r.type==='Свой транспорт'?' selected':''}>Свой транспорт</option></select></div>
+    <div class="field"><label>Логист / менеджер</label><input name="logist" value="${esc(r.logist)||APP.user.name}"/></div>
+    <div class="field f1"><label>Маршрут</label><input name="route" value="${esc(r.route)}" placeholder="Москва → Казань"/></div>
+    <div class="fdiv f1">Финансы</div>
+    <div class="field"><label>Выручка (₽) *</label><input name="revenue" type="number" value="${r.revenue||''}" required placeholder="0" oninput="calcM(this.form)"/></div>
+    <div class="field"><label>Себестоимость (₽)</label><input name="cost" type="number" value="${r.cost||''}" placeholder="0" oninput="calcM(this.form)"/></div>
+    <div class="field"><label>Маржа (авто)</label><input name="margin" type="number" value="${r.margin||''}" readonly/></div>
+    <div class="fdiv f1">Статусы</div>
+    <div class="field"><label>Статус заявки</label><select name="status">${['Черновик','В работе','В пути','Завершена','Отменена'].map(s=>`<option${r.status===s?' selected':''}>${s}</option>`).join('')}</select></div>
+    <div class="field"><label>Статус оплаты</label><select name="payStatus">${['Ожидает оплату','Частично оплачена','Оплачена'].map(s=>`<option${r.payStatus===s?' selected':''}>${s}</option>`).join('')}</select></div>
+    <div class="field f1"><label>Комментарий</label><textarea name="notes" placeholder="Детали заявки...">${esc(r.notes)}</textarea></div>
+  </div>`;}
+
+  else if(entity==='task'){h+=`<div class="fg">
+    <div class="field f1"><label>Название задачи *</label><input name="title" value="${esc(r.title)}" required placeholder="Что нужно сделать?"/></div>
+    <div class="field"><label>Исполнитель</label><input name="assignee" value="${esc(r.assignee)||APP.user.name}"/></div>
+    <div class="field"><label>Срок выполнения</label><input name="dueDate" type="date" value="${r.dueDate||''}"/></div>
+    <div class="field"><label>Приоритет</label><select name="priority">${['Высокий','Средний','Низкий'].map(s=>`<option${r.priority===s?' selected':''}>${s}</option>`).join('')}</select></div>
+    <div class="field"><label>Статус</label><select name="status">${['Открыта','В работе','Готово','Отменена'].map(s=>`<option${r.status===s?' selected':''}>${s}</option>`).join('')}</select></div>
+    <div class="field"><label>Привязать к заявке</label>
+      <select name="relatedId">
+        <option value="">— Не привязана —</option>
+        ${orders.map(o=>`<option value="${o.id}"${r.relatedId===o.id?' selected':''}>#${o.id.slice(-4)} ${o.route||o.client||''}</option>`).join('')}
+      </select>
+      <input type="hidden" name="relatedType" value="Заявка"/>
+    </div>
+    <div class="field f1"><label>Комментарий</label><textarea name="notes" placeholder="Детали задачи...">${esc(r.notes)}</textarea></div>
+  </div>`;}
+
+  else if(entity==='payment'){h+=`<div class="fg">
+    <div class="field"><label>Тип записи *</label><select name="kind">${['Дебиторка','Кредиторка','Расход'].map(s=>`<option${r.kind===s?' selected':''}>${s}</option>`).join('')}</select></div>
+    <div class="field"><label>Контрагент / Компания *</label><input name="company" value="${esc(r.company)}" required placeholder="ООО Название"/></div>
+    <div class="field"><label>Сумма (₽) *</label><input name="amount" type="number" value="${r.amount||''}" required placeholder="0"/></div>
+    <div class="field"><label>Срок оплаты</label><input name="dueDate" type="date" value="${r.dueDate||''}"/></div>
+    <div class="field f1"><label>Привязать к заявке</label>
+      <select name="orderId">
+        <option value="">— Не привязано —</option>
+        ${orders.map(o=>`<option value="${o.id}"${r.orderId===o.id?' selected':''}>#${o.id.slice(-4)} ${o.route||o.client||''}</option>`).join('')}
+      </select>
+    </div>
+    <div class="field f1"><label>Комментарий / Документ</label><textarea name="note" placeholder="Счёт №123, договор...">${esc(r.note)}</textarea></div>
+  </div>`;}
+
+  h+=`<input type="hidden" name="__e" value="${entity}"/><input type="hidden" name="__id" value="${rec?.id||''}"/></form>`;
+  $('#drawerBody').innerHTML=h;
+
+  $('#drawerFoot').innerHTML=`
+    ${rec?`<button class="btn danger" onclick="delEntity('${entity}','${rec.id}')">Удалить</button>`:''}
+    <button class="btn ghost" onclick="closeDrawer()">Отмена</button>
+    <button class="btn primary" onclick="$('#dForm').requestSubmit()">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      ${rec?'Сохранить изменения':'Создать'}
+    </button>`;
+}
+
+function esc(s){return(s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+
+function calcM(form){const r=+form.revenue.value||0,c=+form.cost.value||0;form.margin.value=r-c;}
+function syncClientName(sel){
+  const opt=sel.options[sel.selectedIndex];
+  const form=sel.closest('form');
+  if(form.client)form.client.value=opt.text.split(' (')[0];
+}
+
+function submitForm(e){
+  e.preventDefault();
+  const fd=new FormData(e.target);
+  const data=Object.fromEntries(fd.entries());
+  const entity=data.__e,eid=data.__id;
+  delete data.__e;delete data.__id;
+
+  // sync client name
+  if(entity==='order'&&data.clientId){
+    const cl=S.find('clients',data.clientId);
+    if(cl)data.client=cl.company;
+  }
+  // clean empty related
+  if(entity==='task'&&!data.relatedId){delete data.relatedId;delete data.relatedType;}
+
+  if(eid){
+    S.up(entity+'s',eid,data);
+    log('Изменён',entity,data.company||data.title||data.route||eid);
+    toast('Изменения сохранены');
+  } else {
+    const obj={...data,id:uid(),createdAt:nowISO()};
+    S.add(entity+'s',obj);
+    log('Создан',entity,data.company||data.title||data.route||'');
+    toast('Запись создана');
+  }
+  closeDrawer();
+  render(APP.page);
+}
+
+function delEntity(entity,eid){
+  if(!confirm('Удалить запись? Это действие нельзя отменить.'))return;
+  const r=S.find(entity+'s',eid);
+  S.del(entity+'s',eid);
+  log('Удалён',entity,r?.company||r?.title||'');
+  toast('Удалено',false);
+  closeDrawer();
+  render(APP.page);
+}
+
+// ══ GLOBAL SEARCH ══
+function doSearch(q){
+  if(!q||q.length<2)return;
+  q=q.toLowerCase();
+  const all=[];
+  ['leads','clients','orders','tasks'].forEach(k=>{
+    S.get(k).forEach(r=>{
+      if(JSON.stringify(r).toLowerCase().includes(q))all.push({entity:k.slice(0,-1),r});
+    });
+  });
+  if(!all.length){toast('Ничего не найдено',false);return;}
+  const first=all[0];
+  openDrawer(`${first.entity}-view`,first.r.id);
+}
+
+// ══ EXPORT ══
+function exportData(){
+  const data={leads:S.get('leads'),clients:S.get('clients'),orders:S.get('orders'),tasks:S.get('tasks'),payments:S.get('payments'),exportedAt:nowISO()};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=`crm_export_${todayISO()}.json`;a.click();
+  URL.revokeObjectURL(url);
+  toast('Данные экспортированы в JSON');
+}
+
+// ══ SEED ══
+function seedData(){
+  if(S.get('leads').length>0&&S.get('orders').length>0){toast('Данные уже загружены',false);return;}
+  const cls=[
+    {id:uid(),company:'ООО МегаТранс',inn:'7701234567',city:'Москва',manager:'Иванов И.И.',status:'Активный',contacts:'+7 495 123-45-67',notes:'Ключевой клиент',createdAt:nowISO()},
+    {id:uid(),company:'АО Логистик Плюс',inn:'7809876543',city:'Санкт-Петербург',manager:'Петров П.П.',status:'В работе',contacts:'+7 812 987-65-43',createdAt:nowISO()},
+    {id:uid(),company:'ИП Сидоров В.С.',inn:'501234567890',city:'Екатеринбург',manager:'Иванов И.И.',status:'На паузе',createdAt:nowISO()},
+  ];
+  cls.forEach(c=>S.add('clients',c));
+
+  const ords=[
+    {id:uid(),clientId:cls[0].id,client:'ООО МегаТранс',type:'Экспедирование',route:'Москва → Казань',revenue:85000,cost:54000,margin:31000,status:'В работе',payStatus:'Ожидает оплату',logist:'Иванов И.И.',notes:'Срочная заявка',createdAt:nowISO()},
+    {id:uid(),clientId:cls[1].id,client:'АО Логистик Плюс',type:'Свой транспорт',route:'СПб → Мурманск',revenue:120000,cost:78000,margin:42000,status:'В пути',payStatus:'Частично оплачена',logist:'Петров П.П.',createdAt:nowISO()},
+    {id:uid(),clientId:cls[0].id,client:'ООО МегаТранс',type:'Экспедирование',route:'Москва → Новосибирск',revenue:200000,cost:130000,margin:70000,status:'Завершена',payStatus:'Оплачена',logist:'Иванов И.И.',createdAt:nowISO()},
+    {id:uid(),clientId:cls[2].id,client:'ИП Сидоров В.С.',type:'Свой транспорт',route:'Екатеринбург → Тюмень',revenue:45000,cost:32000,margin:13000,status:'Черновик',payStatus:'Ожидает оплату',logist:'Петров П.П.',createdAt:nowISO()},
+    {id:uid(),clientId:cls[1].id,client:'АО Логистик Плюс',type:'Экспедирование',route:'СПб → Вологда',revenue:67000,cost:41000,margin:26000,status:'В работе',payStatus:'Ожидает оплату',logist:'Иванов И.И.',createdAt:nowISO()},
+  ];
+  ords.forEach(o=>S.add('orders',o));
+
+  const leads=[
+    {id:uid(),company:'ЗАО ТехноТранс',contact:'Козлов А.В.',phone:'+7 495 123-45-67',source:'Сайт',route:'Москва → Уфа',cargo:'Металлопрокат',rate:65000,status:'Новый',responsible:'Иванов И.И.',createdAt:nowISO()},
+    {id:uid(),company:'ООО СтройГрупп',contact:'Мухина О.С.',phone:'+7 812 987-65-43',source:'Рекомендация',route:'СПб → Вологда',cargo:'Стройматериалы',rate:38000,status:'На расчете',responsible:'Петров П.П.',createdAt:nowISO()},
+    {id:uid(),company:'АО Агроторг',contact:'Дмитриев Р.К.',phone:'+7 343 555-12-34',source:'ATI.su',route:'Екатеринбург → Пермь',cargo:'Зерно',rate:52000,status:'Переговоры',responsible:'Иванов И.И.',createdAt:nowISO()},
+    {id:uid(),company:'ИП Волков',contact:'Волков С.В.',phone:'+7 916 777-88-99',source:'Звонок',route:'Москва → Воронеж',cargo:'Оборудование',rate:28000,status:'Отправлено КП',responsible:'Петров П.П.',createdAt:nowISO()},
+    {id:uid(),company:'ООО АвтоПоставки',contact:'Кириллов Д.А.',phone:'',source:'Сайт',route:'Краснодар → Ростов',cargo:'',rate:18000,status:'Проигран',responsible:'Иванов И.И.',notes:'Ушли к конкурентам по цене',createdAt:nowISO()},
+    {id:uid(),company:'ФГУП МосГрузТранс',contact:'Никитин В.В.',phone:'+7 499 111-22-33',source:'Рекомендация',route:'Москва → Ярославль',cargo:'Спецтехника',rate:95000,status:'Закрыт',responsible:'Иванов И.И.',createdAt:nowISO()},
+  ];
+  leads.forEach(l=>S.add('leads',l));
+
+  const tasks=[
+    {id:uid(),title:'Выставить счёт ООО МегаТранс',assignee:'Иванов И.И.',dueDate:todayISO(),priority:'Высокий',status:'Открыта',relatedId:ords[0].id,relatedType:'Заявка',createdAt:nowISO()},
+    {id:uid(),title:'Согласовать ставку с перевозчиком по рейсу СПб-Мурманск',assignee:'Петров П.П.',dueDate:new Date(Date.now()+3*86400000).toISOString().split('T')[0],priority:'Средний',status:'В работе',relatedId:ords[1].id,relatedType:'Заявка',createdAt:nowISO()},
+    {id:uid(),title:'Подготовить КП для АО Агроторг',assignee:'Иванов И.И.',dueDate:new Date(Date.now()+5*86400000).toISOString().split('T')[0],priority:'Высокий',status:'Открыта',createdAt:nowISO()},
+    {id:uid(),title:'Отправить закрывающие документы ИП Сидоров',assignee:'Петров П.П.',dueDate:new Date(Date.now()-2*86400000).toISOString().split('T')[0],priority:'Низкий',status:'Открыта',createdAt:nowISO()},
+    {id:uid(),title:'Перезвонить ООО СтройГрупп по расчёту',assignee:'Петров П.П.',dueDate:new Date(Date.now()+1*86400000).toISOString().split('T')[0],priority:'Средний',status:'Открыта',createdAt:nowISO()},
+  ];
+  tasks.forEach(t=>S.add('tasks',t));
+
+  const d5=new Date(Date.now()+5*86400000).toISOString().split('T')[0];
+  const d12=new Date(Date.now()+12*86400000).toISOString().split('T')[0];
+  const d30=new Date(Date.now()+30*86400000).toISOString().split('T')[0];
+  const pays=[
+    {id:uid(),kind:'Дебиторка',company:'ООО МегаТранс',amount:85000,dueDate:d5,orderId:ords[0].id,clientId:cls[0].id,note:'Счёт №2024-123',createdAt:nowISO()},
+    {id:uid(),kind:'Кредиторка',company:'ИП Перевозчик Соколов',amount:54000,dueDate:d12,orderId:ords[0].id,note:'За рейс Москва→Казань',createdAt:nowISO()},
+    {id:uid(),kind:'Дебиторка',company:'АО Логистик Плюс',amount:60000,dueDate:d30,orderId:ords[1].id,clientId:cls[1].id,note:'Аванс по договору',createdAt:nowISO()},
+    {id:uid(),kind:'Расход',company:'ООО Офисный мир',amount:35000,dueDate:d30,note:'Аренда офиса декабрь',createdAt:nowISO()},
+    {id:uid(),kind:'Кредиторка',company:'ТК Северный путь',amount:78000,dueDate:d12,orderId:ords[1].id,note:'За рейс СПб→Мурманск',createdAt:nowISO()},
+  ];
+  pays.forEach(p=>S.add('payments',p));
+
+  log('Создан','система','Загружены демо-данные');
+  toast('Демо-данные загружены ✓');
+  render(APP.page);
+  badges();
+}
+
+// ══ THEME ══
+function setTheme(t){
+  APP.theme=t;
+  document.body.classList.toggle('dark',t==='dark');
+  localStorage.setItem('v4_theme',t);
+  const ico=$('#themeIco');
+  ico.innerHTML=t==='dark'
+    ?'<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+    :'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+}
+
+// ══ BOOT ══
+function boot(){
+  setTheme(localStorage.getItem('v4_theme')||'light');
+
+  // LOGIN
+  $('#loginBtn').addEventListener('click',()=>{
+    const em=$('#li-email').value.trim();
+    const pw=$('#li-pass').value;
+    if(!em||pw.length<6){toast('Введите email и пароль от 6 символов',false);return;}
+    const role=$('#li-role').value;
+    const roleNames={owner:'Собственник / РОП',logist:'Логист',accountant:'Бухгалтер'};
+    APP.user={name:em.split('@')[0],role,abbr:em[0].toUpperCase(),roleName:roleNames[role]};
+    $('#loginPage').classList.add('hidden');
+    $('#appShell').classList.remove('hidden');
+    $('#sbRole').textContent=roleNames[role];
+    $('#uName').textContent=APP.user.name;
+    $('#uRole').textContent=roleNames[role];
+    $('#uAvatar').textContent=APP.user.abbr;
+    log('Вход','система',em);
+    nav('dashboard');
+  });
+  $('#li-email').addEventListener('keydown',e=>e.key==='Enter'&&$('#loginBtn').click());
+  $('#li-pass').addEventListener('keydown',e=>e.key==='Enter'&&$('#loginBtn').click());
+
+  // LOGOUT
+  $('#logoutBtn').addEventListener('click',()=>{
+    if(!confirm('Выйти из системы?'))return;
+    $('#appShell').classList.add('hidden');
+    $('#loginPage').classList.remove('hidden');
+  });
+
+  // NAV
+  $$('.nav-item[data-p]').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.p)));
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest('[data-p]');
+    if(btn&&!btn.classList.contains('nav-item'))nav(btn.dataset.p);
+  });
+
+  // OPEN FORM
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest('[data-of]');
+    if(btn)openDrawer(btn.dataset.of+'-form');
+  });
+
+  // DRAWER
+  $('#drawerClose').addEventListener('click',closeDrawer);
+  $('#overlay').addEventListener('click',closeDrawer);
+
+  // ESC to close drawer
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
+
+  // THEME
+  $('#themeBtn').addEventListener('click',()=>setTheme(APP.theme==='dark'?'light':'dark'));
+
+  // EXPORT
+  $('#expBtn').addEventListener('click',exportData);
+
+  // SEED
+  $('#seedBtn').addEventListener('click',seedData);
+
+  // CALENDAR NAV
+  $('#calPrev').addEventListener('click',()=>{APP.calM--;if(APP.calM<0){APP.calM=11;APP.calY--;}renderCalendar();});
+  $('#calNext').addEventListener('click',()=>{APP.calM++;if(APP.calM>11){APP.calM=0;APP.calY++;}renderCalendar();});
+
+  // AUDIT CLEAR
+  $('#clearAuditBtn').addEventListener('click',()=>{if(confirm('Очистить журнал действий?')){S.set('audit',[]);renderAudit();}});
+
+  // FILTERS — live update
+  const filters=[
+    ['#lfStatus','leads'],['#lfSource','leads'],['#lfSearch','leads'],
+    ['#cfStatus','clients'],['#cfSearch','clients'],
+    ['#ofStatus','orders'],['#ofPay','orders'],['#ofType','orders'],['#ofSearch','orders'],
+    ['#tfStatus','tasks'],['#tfPrio','tasks'],
+    ['#pfKind','finance'],['#pfSearch','finance'],
+  ];
+  filters.forEach(([sel,page])=>{
+    const el=$(sel);
+    if(el)el.addEventListener('input',()=>{if(APP.page===page)render(page);});
+  });
+
+  // GLOBAL SEARCH with debounce
+  let st;
+  $('#gSearch').addEventListener('input',e=>{
+    clearTimeout(st);
+    st=setTimeout(()=>doSearch(e.target.value),500);
+  });
+
+  // TABS
+  $$('.tab').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const sec=btn.closest('section')||btn.closest('.page');
+      sec?.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      sec?.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+      sec?.querySelector('#'+btn.dataset.tab)?.classList.add('active');
+    });
+  });
+
+  // MOBILE MENU
+  const mq=window.matchMedia('(max-width:900px)');
+  const handleMQ=e=>{$('#menuBtn').style.display=e.matches?'':'none';};
+  mq.addEventListener('change',handleMQ);handleMQ(mq);
+  $('#menuBtn').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
+  // close sidebar on outside click
+  document.addEventListener('click',e=>{
+    if(mq.matches&&!$('#sidebar').contains(e.target)&&e.target!=$('#menuBtn')&&!$('#menuBtn').contains(e.target)){
+      $('#sidebar').classList.remove('open');
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded',boot);
+</script>
+</body>
+</html>
